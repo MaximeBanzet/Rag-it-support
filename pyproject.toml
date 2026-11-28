@@ -1,0 +1,13 @@
+[project]
+name = "rag-it-support"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "flagembedding>=1.4.2",
+    "groq>=1.7.0",
+    "pandas>=3.1.1",
+    "pinecone>=10.3.0",
+    "pymupdf>=2.2",
+]
