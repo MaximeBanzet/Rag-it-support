@@ -8,7 +8,7 @@ from app.pinecone.chunk_text.chunk_text import chunk_text
 from app.pinecone.read_pdf.read_pdf import read_pdf
 
 
-'''pc = Pinecone(api_key=os.getenv("PINECONE_API_KEY"))
+pc = Pinecone(api_key=os.getenv("PINECONE_API_KEY"))
 index_name = "rag-it-support"
 model = BGEM3FlagModel('BAAI/bge-m3', use_fp16=True)
 
@@ -26,7 +26,7 @@ if not pc.has_index(index_name):
     )
 
 # 4. Récupérer l'index
-index = pc.Index(index_name)'''
+index = pc.Index(index_name)
 
 folder = Path("documents")
 
@@ -38,21 +38,24 @@ for path in paths:
     pdf_title = path
     pdfs_str.append({"title": pdf_title, "content": pdf_str})
 
-compteur_chunk = 1
+
 chunks = []
 
 for pdf_str in pdfs_str:
+    compteur_chunk = 1
     pdf_chunk = chunk_text(pdf_str["content"])
-    pdf_chunk_title = f"{pdf_str['title']} - Chunk {compteur_chunk}"
-    chunks.append({"title": pdf_chunk_title, "content": pdf_chunk})
-    compteur_chunk += 1
+    for chunk in pdf_chunk:
+        chunk_title = f"{pdf_str['title']} - Chunk {compteur_chunk}"
+        chunks.append({"title": chunk_title, "content": chunk})
+        compteur_chunk += 1
 
-print(chunks)
-
-'''documents = []
+documents = []
 for chunk in chunks: 
     document = Document(chunk["title"], chunk["content"])
     document.embedd_text(model)
-    documents.append(document)'''
+    documents.append(document)
+
+for document in documents:
+    add_vector(document, index)
 
 
